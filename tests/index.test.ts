@@ -38,6 +38,14 @@ test('resolve dependencies', async () => {
   expect(snapshot).not.contain('node_modules/rolldown')
 })
 
+test('resolve css', async () => {
+  const { snapshot } = await rolldownBuild(
+    path.resolve(dirname, 'fixtures/resolve-css/index.ts'),
+    [dts()],
+  )
+  expect(snapshot).matchSnapshot()
+})
+
 test('resolve dts', async () => {
   const { snapshot } = await rolldownBuild(
     path.resolve(dirname, 'fixtures/resolve-dts/index.ts'),

@@ -359,6 +359,18 @@ type LibType = import_stub_lib.LibType;
 export { type LibType };"
 `;
 
+exports[`resolve css 1`] = `
+"// index.d.ts
+export * from "./a.css";
+
+//#region tests/fixtures/resolve-css/b.css.d.ts
+type Foo = string;
+//#endregion
+export { Foo };
+// index.js
+"
+`;
+
 exports[`resolve dts 1`] = `
 "// index.d.ts
 //#region tests/fixtures/resolve-dts/mod.d.ts

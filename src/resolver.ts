@@ -53,12 +53,6 @@ export function createDtsResolvePlugin({
           moduleSideEffects: sideEffects,
         }
 
-        // Guard: Externalize non-code imports
-        if (RE_CSS.test(id)) {
-          debug('Externalizing css import:', id)
-          return external
-        }
-
         // Get Rolldown's resolution first for fallback and policy checks
         const rolldownResolution = await this.resolve(id, importer, options)
         debug(
@@ -69,6 +63,12 @@ export function createDtsResolvePlugin({
         )
         if (rolldownResolution?.external) {
           debug('Rolldown marked dts import as external:', id)
+          return external
+        }
+
+        // Guard: Externalize non-code imports
+        if (RE_CSS.test(rolldownResolution?.id || id)) {
+          debug('Externalizing css import:', id)
           return external
         }
 
